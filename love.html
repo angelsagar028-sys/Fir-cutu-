@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8556d;
+    --blush: #f9c8d2;
+    --cream: #fff8f0;
+    --deep: #4a1830;
+    --gold: #d4a853;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Lora', serif;
+    position: relative;
+  }
+
+  /* Soft gradient background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 30%, #fde0e8 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, #fce4d6 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, #fff0f5 0%, transparent 80%);
+    z-index: 0;
+  }
+
+  /* Floating hearts */
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .heart-particle {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(20deg) scale(1); opacity: 0; }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(232,85,109,0.18);
+    border-radius: 2.5rem;
+    padding: 3.5rem 3rem 3rem;
+    max-width: 520px;
+    width: 90%;
+    text-align: center;
+    box-shadow:
+      0 2px 0 rgba(212,168,83,0.25),
+      0 8px 40px rgba(232,85,109,0.12),
+      0 32px 80px rgba(74,24,48,0.08);
+    animation: cardIn 1.1s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Gold border accent */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 2.6rem;
+    background: linear-gradient(135deg, rgba(212,168,83,0.35), rgba(232,85,109,0.2), rgba(212,168,83,0.1));
+    z-index: -1;
+  }
+
+  /* Big heart */
+  .main-heart {
+    font-size: 3.8rem;
+    display: block;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(232,85,109,0.45));
+    margin-bottom: 0.6rem;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.18); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.10); }
+    56%       { transform: scale(1); }
+  }
+
+  .greeting {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.5rem;
+    animation: fadeSlide 1s 0.3s both;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.15;
+    margin-bottom: 1.6rem;
+    animation: fadeSlide 1s 0.5s both;
+  }
+
+  .title em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
+    animation: fadeSlide 1s 0.65s both;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(232,85,109,0.35), transparent);
+  }
+
+  .divider-icon { color: var(--rose); font-size: 0.9rem; }
+
+  .paragraph {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #5a3040;
+    margin-bottom: 0.8rem;
+    animation: fadeSlide 1s 0.8s both;
+  }
+
+  .paragraph .highlight {
+    color: var(--rose);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .signature {
+    margin-top: 1.8rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--deep);
+    animation: fadeSlide 1s 1s both;
+  }
+
+  .signature::before {
+    content: '— ';
+    color: var(--gold);
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 1.6rem;
+    animation: fadeSlide 1s 1.1s both;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blush);
+  }
+  .dot:nth-child(2) { background: var(--rose); }
+  .dot:nth-child(3) { background: var(--blush); }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Corner roses */
+  .corner {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .corner.tl { top: -0.6rem; left: -0.6rem; transform: rotate(-20deg); }
+  .corner.tr { top: -0.6rem; right: -0.6rem; transform: rotate(20deg) scaleX(-1); }
+  .corner.bl { bottom: -0.6rem; left: -0.6rem; transform: rotate(15deg); }
+  .corner.br { bottom: -0.6rem; right: -0.6rem; transform: rotate(-15deg) scaleX(-1); }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<div class="card">
+  <span class="corner tl">🌸</span>
+  <span class="corner tr">🌸</span>
+  <span class="corner bl">🌸</span>
+  <span class="corner br">🌸</span>
+
+  <span class="main-heart">💗</span>
+  <p class="greeting">A little note, just for you</p>
+  <h1 class="title">I Love You,<br><em>truly & always</em></h1>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="paragraph">
+    In every quiet moment and every loud laugh, in every ordinary Tuesday and every star-filled night —
+    <span class="highlight">I find myself loving you more.</span> You are the warmth in my mornings,
+    the calm in my chaos, and the reason my heart feels so wonderfully full.
+  </p>
+  <p class="paragraph">
+    Thank you for being <span class="highlight">exactly who you are</span> — for your kindness,
+    your laughter, and the little ways you make the whole world softer and brighter just by being in it.
+    No words will ever be quite enough, but here they are anyway:
+    <span class="highlight">I love you. I love you. I love you.</span>
+  </p>
+
+  <p class="signature">Forever yours 🌹</p>
+
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+<script>
+  // Spawn floating heart particles
+  const container = document.getElementById('heartsContainer');
+  const emojis = ['💗','💕','🌸','💖','✨','💓','🌷','💝'];
+
+  function spawnHeart() {
+    const el = document.createElement('span');
+    el.classList.add('heart-particle');
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+    const dur = 7 + Math.random() * 8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (Math.random() * 4) + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 4) * 1000);
+  }
+
+  // Initial burst
+  for (let i = 0; i < 18; i++) spawnHeart();
+  setInterval(spawnHeart, 700);
+</script>
+</body>
+</html>
